@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #141416;
+  --color-paper: #ffffff;
+  --color-cream: #f4f4f6;
+  --color-brand: #141416;
+  --color-brand-deep: #000000;
+  --color-tartan: #c41230;
+  --color-gold: #f5b942;
+  --color-mint: #16a97a;
+  --font-sans: "Segoe UI", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --shadow-soft: 0 24px 60px -30px rgb(0 0 0 / 0.22);
+  --shadow-float: 0 16px 32px -16px rgb(0 0 0 / 0.14);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: #f2f1f3;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  cursor: pointer;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-2xl border border-black/10 bg-[#fafafa] px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/30 transition focus:border-ink/25 focus:bg-white focus:ring-4 focus:ring-ink/[0.06];
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ink text-white shadow-[0_14px_26px_-16px_rgba(0,0,0,0.7)] hover:bg-black;
+  }
+  .btn-ink {
+    @apply bg-ink text-white hover:bg-black;
+  }
+  .btn-ghost {
+    @apply border border-black/10 bg-white text-ink hover:bg-cream/70;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-white/70 text-ink/65 backdrop-blur transition hover:bg-white hover:text-ink active:scale-95;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-1.5 text-[12px] font-medium text-ink/70 backdrop-blur;
+  }
+  .card {
+    @apply rounded-3xl border border-black/[0.05] bg-white/85 backdrop-blur;
+  }
+}
+
+@layer utilities {
+  .bg-ig {
+    background-image: linear-gradient(
+      132deg,
+      #feda75 -8%,
+      #fa7e1e 18%,
+      #d62976 52%,
+      #962fbf 78%,
+      #4f5bd5 108%
+    );
+  }
+  .ig-text {
+    background-image: linear-gradient(110deg, #d62976 5%, #962fbf 55%, #4f5bd5 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background-color: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  70% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -24px) scale(1.08);
+  }
+}
+
+@keyframes bounce-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+.typing-dot {
+  animation: bounce-dot 1.2s infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pop-in,
+  .animate-float-slow,
+  .animate-drift {
+    animation: none;
+  }
+}
