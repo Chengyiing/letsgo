@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: letsgo
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    autoDeploy: true
